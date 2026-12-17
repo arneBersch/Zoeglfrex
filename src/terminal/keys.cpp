@@ -216,7 +216,7 @@ QStringList Keys::keysToIds(QList<Key> keys) {
                         return QStringList();
                     }
                     QString id = idParts.join(".");
-                    while (id.endsWith(".0")) {
+                    while (itemType != Keys::Attribute && id.endsWith(".0")) {
                         id.chop(2);
                     }
 
@@ -231,7 +231,7 @@ QStringList Keys::keysToIds(QList<Key> keys) {
                             QStringList currentIdParts = thruParts.first(thruParts.length() - 1);
                             currentIdParts.append(QString::number(ending));
                             QString currentId = currentIdParts.join(".");
-                            while (currentId.endsWith(".0")) {
+                            while (itemType != Keys::Attribute && currentId.endsWith(".0")) {
                                 currentId.chop(2);
                             }
                             if (!idAdding) {
